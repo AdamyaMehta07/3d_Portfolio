@@ -105,3 +105,86 @@ body {
   80%  { opacity: 0; }
   100% { opacity: 0; }
 }
+
+/* masked title reveal */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+html[data-ready] .reveal-line > span {
+  animation: rise 1.4s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.15s + var(--i, 0) * 220ms);
+}
+
+@keyframes rise {
+  to { transform: none; }
+}
+
+.fade-in {
+  opacity: 0;
+}
+
+html[data-ready] .fade-in {
+  animation: fade 0.6s linear forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 150ms);
+}
+
+@keyframes fade {
+  to { opacity: 1; }
+}
+
+/* glitch: idle most of the time, one quick jolt */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--bone);
+}
+
+.glitch::after {
+  color: var(--lime);
+}
+
+html[data-ready] .glitch::before {
+  animation: glitch-a 6s steps(1) 2.5s infinite;
+}
+
+html[data-ready] .glitch::after {
+  animation: glitch-b 6s steps(1) 2.5s infinite;
+}
+
+@keyframes glitch-a {
+  0%, 93%, 100% { opacity: 0; transform: none; clip-path: none; }
+  94% { opacity: 1; transform: translate(-6px, 0); clip-path: inset(10% 0 60% 0); }
+  96% { opacity: 1; transform: translate(5px, 0); clip-path: inset(55% 0 15% 0); }
+  98% { opacity: 1; transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); }
+}
+
+@keyframes glitch-b {
+  0%, 93%, 100% { opacity: 0; transform: none; clip-path: none; }
+  95% { opacity: 0.8; transform: translate(6px, 0); clip-path: inset(40% 0 35% 0); }
+  97% { opacity: 0.8; transform: translate(-5px, 0); clip-path: inset(5% 0 75% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span { transform: none; animation: none !important; }
+  .fade-in { opacity: 1; animation: none !important; }
+  .glitch::before, .glitch::after { animation: none !important; }
+}

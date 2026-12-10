@@ -8,6 +8,11 @@ export default function Preloader() {
   const [n, setN] = useState(3);
   const [done, setDone] = useState(false);
 
+  // new visit = new leader: clear any leftover flag (dev hot-reload keeps it)
+  useEffect(() => {
+    delete document.documentElement.dataset.ready;
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDone(true);
@@ -27,6 +32,11 @@ export default function Preloader() {
     return () => {
       document.documentElement.style.overflow = "";
     };
+  }, [done]);
+
+  // tell the rest of the page the leader is over
+  useEffect(() => {
+    if (done) document.documentElement.dataset.ready = "true";
   }, [done]);
 
   if (done) return null;
