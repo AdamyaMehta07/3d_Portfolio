@@ -21,7 +21,7 @@ export const projects = [
       "Reviews GitHub repos across 9 quality dimensions. Filters noise before the LLM sees it.",
     live: "https://aicodereviewer-ten.vercel.app/",
     repo: "https://github.com/AdamyaMehta07/aicodereviewer",
-    slug: "aicodereviewer", count: 4, ext: "jpg",
+    slug: "aicodereviewer", count: 4, ext: "png",
   },
   {
     id: "02",
@@ -32,7 +32,7 @@ export const projects = [
       "Turns a resume into a deployed portfolio in under 10 seconds, with one-click Netlify deploy.",
     live: "https://ai-resume2portfolio.vercel.app/",
     repo: "https://github.com/AdamyaMehta07/AI-resume2portfolio",
-    slug: "airesume2portfolio", count: 8, ext: "jpg",
+    slug: "airesume2portfolio", count: 8, ext: "png",
   },
   {
     id: "03",
@@ -43,7 +43,7 @@ export const projects = [
       "Invoice generator with zero-layout-shift PDF export and 50+ invoices stored locally.",
     live: "https://invoice-forge-beige.vercel.app/",
     repo: "https://github.com/AdamyaMehta07/InvoiceForge",
-    slug: "invoiceforge", count: 3, ext: "jpg",
+    slug: "invoiceforge", count: 3, ext: "png",
   },
 ];
 
