@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/AdamyaMehta07",
   portrait: "/images/portrait.jpg",
   summary:
-    "I ship production AI SaaS solo. Three live products, one year of MERN and LLM pipeline work.",
+    "Full-stack engineer, 1.5+ years. Founding engineer at Ujjain Samachar, and two live AI SaaS products shipped solo.",
 };
 
 export const projects = [
@@ -45,6 +45,17 @@ export const projects = [
 ];
 
 export const experience = [
+  {
+    role: "Founding Full Stack Engineer",
+    company: "Ujjain Samachar",
+    place: "Ujjain",
+    period: "Jun 2026 - Present",
+    points: [
+      "Shaped roadmap, features and architecture with a 2-3 person founding team",
+      "Built the full Next.js frontend for 200+ daily readers, mobile and desktop",
+      "Worked on MongoDB structure and data workflows alongside the Python backend",
+    ],
+  },
   {
     role: "Full Stack Developer",
     company: "Affimintus",
