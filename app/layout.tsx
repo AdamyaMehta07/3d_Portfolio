@@ -4,6 +4,7 @@ import FilmOverlay from "@/components/FilmOverlay";
 import Preloader from "@/components/Preloader";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import FrameMarks from "@/components/FrameMarks";
 import "./globals.css";
 
 const display = Bebas_Neue({
@@ -33,6 +34,7 @@ export default function RootLayout({
          <SmoothScroll />
           {children}
           <FilmOverlay />
+          <FrameMarks />
       </body>
     </html>
   );
