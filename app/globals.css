@@ -327,3 +327,27 @@ html[data-ready] .glitch::after {
   .card-beam, .card-shine { animation: none !important; }
   .card-stat { opacity: 1; animation: none !important; }
 }
+
+/* project screenshots: graded like the portrait, colour returns on hover */
+.shot {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.4s;
+}
+
+.shot-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.gallery:hover .shot {
+  filter: none;
+}
+
+.gallery:hover .shot-tint {
+  opacity: 0;
+}

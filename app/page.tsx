@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { profile } from "@/data/resume";
 import HeroSceneLoader from "@/components/HeroSceneLoader";
 import PlayerCard from "@/components/PlayerCard";
+import Projects from "@/components/Projects";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -57,6 +58,7 @@ export default function Home() {
           <PlayerCard />
         </div>
       </section>
+      <Projects />
     </>
   );
 }
