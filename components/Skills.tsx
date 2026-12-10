@@ -3,7 +3,11 @@
 import dynamic from "next/dynamic";
 import { orbits } from "@/data/resume";
 
-const SkillsScene = dynamic(() => import("./SkillsScene"), { ssr: false });
+const SkillsScene = dynamic<{ active: boolean }>(
+  () => import("./SkillsScene"),
+  { ssr: false }
+);
+
 
 export default function Skills() {
   return (
@@ -26,7 +30,7 @@ export default function Skills() {
         </ul>
 
         <div className="h-[70vw] max-h-[620px] md:h-[600px]">
-          <SkillsScene/>
+          <SkillsScene active={true} />
         </div>
       </div>
     </section>
