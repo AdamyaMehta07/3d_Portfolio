@@ -8,12 +8,16 @@ export default function Preloader() {
   const [n, setN] = useState(3);
   const [done, setDone] = useState(false);
 
-  // new visit = new leader: clear any leftover flag (dev hot-reload keeps it)
+  // new visit = new leader; same tab refresh = skip
   useEffect(() => {
     delete document.documentElement.dataset.ready;
+    try {
+      if (sessionStorage.getItem("leader-seen")) setDone(true);
+    } catch {}
   }, []);
 
   useEffect(() => {
+    if (done) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDone(true);
       return;
@@ -24,7 +28,7 @@ export default function Preloader() {
       n > 0 ? TICK : 280
     );
     return () => clearTimeout(t);
-  }, [n]);
+  }, [n, done]);
 
   // no scrolling while the leader plays
   useEffect(() => {
@@ -36,7 +40,11 @@ export default function Preloader() {
 
   // tell the rest of the page the leader is over
   useEffect(() => {
-    if (done) document.documentElement.dataset.ready = "true";
+    if (!done) return;
+    document.documentElement.dataset.ready = "true";
+    try {
+      sessionStorage.setItem("leader-seen", "1");
+    } catch {}
   }, [done]);
 
   if (done) return null;
@@ -48,7 +56,6 @@ export default function Preloader() {
     >
       <div className="absolute inset-0 grid place-items-center">
         <div className="relative size-[min(70vw,70vh)]">
-          {/* sweep: one full turn per number */}
           {n > 0 && (
             <div
               key={n}
@@ -57,13 +64,11 @@ export default function Preloader() {
             />
           )}
 
-          {/* rings + crosshair */}
           <div className="absolute inset-0 rounded-full border border-lime/70" />
           <div className="absolute inset-[18%] rounded-full border border-lime/30" />
           <div className="absolute left-0 right-0 top-1/2 h-px bg-lime/50" />
           <div className="absolute top-0 bottom-0 left-1/2 w-px bg-lime/50" />
 
-          {/* number */}
           <div className="absolute inset-0 grid place-items-center">
             <span
               key={n}

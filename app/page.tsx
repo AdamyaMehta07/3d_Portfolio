@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <HeroSceneLoader />
-      <main className="relative z-10 min-h-screen px-8 pt-[calc(var(--bar)+2rem)] pb-[calc(var(--bar)+2rem)] flex flex-col justify-between pointer-events-none">
+      <main className="relative z-10 min-h-svh px-8 pt-[calc(var(--bar)+2rem)] pb-[calc(var(--bar)+2rem)] flex flex-col justify-between pointer-events-none">
         <p className="fade-in text-lime" style={i(0)}>
           REEL 01 / SCENE 01
         </p>
@@ -61,6 +61,7 @@ export default function Home() {
           <PlayerCard />
         </div>
       </section>
+
       <Projects />
       <Experience />
       <Skills />

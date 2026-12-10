@@ -15,7 +15,6 @@ function Ring({ radius, speed, items }: (typeof orbits)[number]) {
 
   return (
     <group ref={group}>
-      {/* the orbit line */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[radius - 0.005, radius + 0.005, 128]} />
         <meshBasicMaterial
@@ -37,7 +36,6 @@ function Ring({ radius, speed, items }: (typeof orbits)[number]) {
               <sphereGeometry args={[0.06, 12, 12]} />
               <meshBasicMaterial color="#b6ff00" />
             </mesh>
-            {/* billboard = label always faces the camera */}
             <Billboard>
               <Text
                 position={[0, 0.28, 0]}
@@ -89,9 +87,13 @@ function Rig() {
   );
 }
 
-export default function SkillsScene() {
+export default function SkillsScene({ active }: { active: boolean }) {
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 10], fov: 45 }}>
+    <Canvas
+      dpr={[1, 1.5]}
+      frameloop={active ? "always" : "never"}
+      camera={{ position: [0, 0, 10], fov: 45 }}
+    >
       <Rig />
     </Canvas>
   );

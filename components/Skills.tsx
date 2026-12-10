@@ -26,7 +26,7 @@ export default function Skills() {
         </ul>
 
         <div className="h-[70vw] max-h-[620px] md:h-[600px]">
-          <SkillsScene />
+          <SkillsScene/>
         </div>
       </div>
     </section>

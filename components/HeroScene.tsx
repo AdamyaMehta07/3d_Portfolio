@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 
-const DOLLY_VH = 1; // dolly finishes after scrolling this many screens
+const DOLLY_VH = 1;
 const Z_START = 6;
 const Z_END = 3.4;
 
@@ -16,12 +16,12 @@ function Core() {
   const spin = useRef<THREE.Group>(null);
   const progress = useRef(0);
   const viewport = useThree((s) => s.viewport);
-  const startX = viewport.width * 0.2;
+  const narrow = viewport.width < 5;
+  const startX = viewport.width * (narrow ? 0.05 : 0.2);
 
   useFrame((state, delta) => {
     if (!tilt.current || !spin.current) return;
 
-    // scroll progress 0..1 (Lenis uses native scroll, so scrollY is smooth already)
     const raw = THREE.MathUtils.clamp(
       window.scrollY / (window.innerHeight * DOLLY_VH),
       0,
@@ -30,13 +30,15 @@ function Core() {
     progress.current = THREE.MathUtils.lerp(progress.current, raw, 0.08);
     const p = easeInOut(progress.current);
 
-    // dolly: camera pushes in
+    // dolly in
     state.camera.position.z = THREE.MathUtils.lerp(Z_START, Z_END, p);
 
-    // object drifts from the right to the centre
+    // fade the canvas past the hero so text stays readable
+    state.gl.domElement.style.opacity = String(THREE.MathUtils.lerp(1, 0.22, p));
+
+    // drift from the right to the centre
     tilt.current.position.x = THREE.MathUtils.lerp(startX, 0, p);
 
-    // spin speeds up slightly as we move in
     spin.current.rotation.y += delta * (0.15 + p * 0.35);
 
     tilt.current.rotation.x = THREE.MathUtils.lerp(
@@ -52,9 +54,8 @@ function Core() {
   });
 
   return (
-    <group ref={tilt} position={[startX, 0, 0]}>
+    <group ref={tilt} position={[startX, 0, 0]} scale={narrow ? 0.7 : 1}>
       <group ref={spin}>
-        {/* black core hides the back-facing lines, so the wireframe reads clean */}
         <mesh>
           <icosahedronGeometry args={[1.6, 1]} />
           <meshBasicMaterial
@@ -77,7 +78,7 @@ export default function HeroScene() {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, Z_START], fov: 45 }}
         eventSource={document.body}
         eventPrefix="client"
