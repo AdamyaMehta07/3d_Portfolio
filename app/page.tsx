@@ -5,6 +5,7 @@ import PlayerCard from "@/components/PlayerCard";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
+import Contact from "@/components/Contact";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -63,6 +64,7 @@ export default function Home() {
       <Projects />
       <Experience />
       <Skills />
+      <Contact />
     </>
   );
 }

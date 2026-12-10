@@ -9,6 +9,7 @@ export const profile = {
   portrait: "/images/portrait.jpg",
   summary:
     "Full-stack engineer, 1.5+ years. Founding engineer at Ujjain Samachar, and two live AI SaaS products shipped solo.",
+      resume: "/Adamya_Mehta_Resume.pdf",
 };
 
 export const projects = [
@@ -111,3 +112,5 @@ export const card = {
     { key: "SHP", label: "Shipping", value: 85 },
   ],
 };
+
+  
