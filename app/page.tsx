@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { profile } from "@/data/resume";
 import HeroSceneLoader from "@/components/HeroSceneLoader";
+import PlayerCard from "@/components/PlayerCard";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -28,7 +29,10 @@ export default function Home() {
               </span>
             </span>
           </h1>
-          <p className="fade-in mt-6 max-w-md uppercase tracking-widest text-sm" style={i(3)}>
+          <p
+            className="fade-in mt-6 max-w-md uppercase tracking-widest text-sm"
+            style={i(3)}
+          >
             {role} <span className="text-lime">{focus}</span> {how}
           </p>
         </div>
@@ -38,11 +42,20 @@ export default function Home() {
         </p>
       </main>
 
-      <section className="relative z-10 min-h-[150vh] px-8 pt-[calc(var(--bar)+2rem)] pointer-events-none">
-        <p className="text-lime">REEL 01 / SCENE 02</p>
-        <h2 className="font-display text-[12vw] leading-[0.85] uppercase mt-8">
-          Test <span className="text-lime">scroll</span>
-        </h2>
+      <section className="relative z-10 min-h-screen px-8 py-[calc(var(--bar)+4rem)] pointer-events-none grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="text-lime">REEL 01 / SCENE 02 / CAST</p>
+          <h2 className="font-display text-[11vw] md:text-[7vw] leading-[0.9] uppercase mt-6">
+            Now <span className="text-lime">playing</span>
+          </h2>
+          <p className="mt-6 max-w-md text-bone/80">{profile.summary}</p>
+          <p className="mt-6 text-[11px] uppercase tracking-[0.25em] text-bone/50">
+            Founding engineer, Ujjain Samachar
+          </p>
+        </div>
+        <div className="md:justify-self-center">
+          <PlayerCard />
+        </div>
       </section>
     </>
   );

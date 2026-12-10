@@ -86,3 +86,19 @@ export const skills = {
   Data: ["MongoDB", "MySQL", "PostgreSQL"],
   Languages: ["JavaScript", "TypeScript", "Java", "Python", "SQL"],
 };
+
+// tagline: ["Full-stack engineer.", "AI products.", "Founding team."]
+
+export const card = {
+  ovr: 82,
+  position: "FSE",
+  club: "UJN",
+  stats: [
+    { key: "FRO", label: "Frontend", value: 88 },
+    { key: "BAC", label: "Backend", value: 78 },
+    { key: "AI", label: "AI / LLM", value: 80 },
+    { key: "DB", label: "Database", value: 76 },
+    { key: "DEP", label: "Deploy", value: 80 },
+    { key: "SHP", label: "Shipping", value: 85 },
+  ],
+};
