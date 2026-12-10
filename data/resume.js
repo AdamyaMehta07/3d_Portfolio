@@ -90,6 +90,12 @@ export const skills = {
   Languages: ["JavaScript", "TypeScript", "Java", "Python", "SQL"],
 };
 
+export const orbits = [
+  { name: "Frontend", radius: 2.0, speed: 0.12, items: ["React", "Next.js", "TypeScript", "Tailwind", "R3F"] },
+  { name: "Backend", radius: 3.1, speed: -0.09, items: ["Node.js", "Express", "FastAPI", "JWT", "REST"] },
+  { name: "AI + Data", radius: 4.2, speed: 0.06, items: ["Groq", "OpenAI", "Prompt Eng", "MongoDB", "PostgreSQL"] },
+];
+
 // tagline: ["Full-stack engineer.", "AI products.", "Founding team."]
 
 export const card = {
