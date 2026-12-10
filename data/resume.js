@@ -60,7 +60,7 @@ export const experience = [
     ],
   },
   {
-    role: "Full Stack Developer",
+    role: "Full Stack Developer Intern",
     company: "Affimintus",
     place: "Indore",
     period: "Jun 2025 - Dec 2025",
@@ -71,7 +71,7 @@ export const experience = [
     ],
   },
   {
-    role: "Frontend Developer",
+    role: "Frontend Developer Intern",
     company: "Jobsense",
     place: "Ujjain",
     period: "Apr 2023 - Oct 2023",
